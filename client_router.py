@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from schemas import Client
+from schemas import Client, CHat
+from Mmoduls.init_client_seseion import context_client
 
 router = APIRouter(  prefix = ""  )
 
@@ -18,3 +19,16 @@ async def get_my_clients( ):
             "photo" : None
         } )
     return clients
+
+@router.get( "/clients/{client_id}", response_model = list[ CHat ] )
+async def get_chats( client_id: str ):
+    async with context_client( client_id ) as client:
+        chats = await client.get_dialogs()
+        out = []
+        for i in chats:
+            out.append( {
+                "id" : i.id,
+                "title" : i.title,
+                "unread" : i.unread_count
+            } )
+        return out

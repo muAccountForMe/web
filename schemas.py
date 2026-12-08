@@ -7,3 +7,8 @@ class Client(BaseModel):
     phone: int
     photo: str | None = None
 
+
+class CHat (BaseModel):
+    id: int
+    title: str
+    unread: int
