@@ -1,0 +1,182 @@
+/* ======================================================
+   БАЗА
+   ====================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 16px;
+  color: #222;
+  background: #fafafa;
+}
+
+h1 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+/* ======================================================
+   СТАТУС
+   ====================================================== */
+
+.status {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.error {
+  color: #c00;
+}
+
+/* ======================================================
+   СПИСОК КЛИЕНТОВ
+   ====================================================== */
+
+/* .list — белая карточка-контейнер */
+.list {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  overflow: hidden;
+}
+
+/* .item — кнопка-строка клиента.
+   display: flex — ава и текст в один ряд.
+   align-items: center — вертикально по центру.
+   gap: 12px — расстояние между авой и текстом.
+   width: 100% — растягиваем на всю ширину контейнера.
+   border: none — убираем стандартную рамку кнопки.
+   background: transparent — фон прозрачный (белый от .list).
+   text-align: left — текст прижат влево.
+   cursor: pointer — курсор "рука".
+   transition: background .15s — плавная смена фона. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:hover {
+  background: #f5f7ff;
+}
+
+.item.active {
+  background: #eef2ff;
+}
+
+/* .item__avatar — аватарка слева.
+   width/height: 48px — фиксированный квадрат.
+   border-radius: 50% — круглая.
+   object-fit: cover — картинка заполняет круг без искажений.
+   flex-shrink: 0 — не сжимается, если текст длинный.
+   background: transparent — если картинки нет, фон прозрачный (виден белый .list).
+   border: 1px solid #eee — тонкая рамка, чтобы круг читался на белом фоне. */
+.item__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid #eee;
+}
+
+/* .item__info — блок с тремя строками текста.
+   display: flex, flex-direction: column — три строки друг на друге.
+   justify-content: center — по центру по вертикали.
+   gap: 2px — маленький отступ между строками.
+   min-width: 0 — чтобы длинный текст мог обрезаться (см. ellipsis).
+   flex: 1 — занимает всё оставшееся место справа от авы. */
+.item__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* .item__line — одна строка текста.
+   white-space: nowrap — без переносов.
+   overflow: hidden — лишнее обрезается.
+   text-overflow: ellipsis — обрезанное заканчивается "…". */
+.item__line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* .item__line--main — первая строка (username).
+   font-weight: 600 — полужирная, выделяется. */
+.item__line--main {
+  font-weight: 600;
+}
+
+/* .item__line--sub — вторая и третья строки.
+   color: #666 — серые, менее важные. */
+.item__line--sub {
+  color: #666;
+  font-size: 13px;
+}
+
+/* .muted — серый прочерк для пустых полей */
+.muted {
+  color: #999;
+}
+
+/* ======================================================
+   БЛОК ДЕТАЛЕЙ
+   ====================================================== */
+
+pre {
+  background: #111;
+  color: #eee;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow: auto;
+  margin-top: 16px;
+}
+
+/* ======================================================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОН
+   ====================================================== */
+
+@media (max-width: 600px) {
+  body {
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  /* .item — на телефоне чуть меньше отступов и ава */
+  .item {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .item__avatar {
+    width: 40px;
+    height: 40px;
+  }
+}

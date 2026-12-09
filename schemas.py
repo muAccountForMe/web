@@ -6,7 +6,7 @@ class Client(BaseModel):
     lastname: str | None = None
     phone: int
     photo: str | None = None
-
+    id: int
 
 class CHat (BaseModel):
     id: int

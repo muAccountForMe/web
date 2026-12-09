@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Response
+from io import BytesIO
 from schemas import Client, CHat
 from Mmoduls.init_client_seseion import context_client
 
@@ -16,7 +17,8 @@ async def get_my_clients( ):
             "firstname" : v["first_name"],
             "lastname" : v["last_name"],
             "phone" : int(k),
-            "photo" : None
+            "photo" : None,
+            "id" : int(v["id"])
         } )
     return clients
 
@@ -32,3 +34,15 @@ async def get_chats( client_id: str ):
                 "unread" : i.unread_count
             } )
         return out
+
+@router.get("/clients/{client_id}/download/avatar/{chat_id}")
+async def get_avatar(client_id: int, chat_id: int):
+    buffer = BytesIO()
+
+    async with context_client(client_id) as client:
+        result = await client.download_profile_photo(chat_id, file=buffer)
+
+    if result is None:
+        raise HTTPException(404, "avatar not found")
+
+    return Response(content=buffer.getvalue(), media_type="image/jpeg")
