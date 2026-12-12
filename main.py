@@ -7,3 +7,4 @@ app = FastAPI()
 app.include_router( client_router )
 
 app.mount("/ui", StaticFiles(directory="static", html=True), name="ui")
+#comment_1
