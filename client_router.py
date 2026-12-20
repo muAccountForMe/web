@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException, Response
 from io import BytesIO
 from schemas import Client, CHat
-from Mmoduls.init_client_seseion import context_client
+from scripts.init_client_seseion import context_client
 from pathlib import Path
 import aiofiles
 import json
@@ -12,7 +12,7 @@ router = APIRouter(  prefix = ""  )
 async def get_my_clients( ):
     """ list( my clients in db ) """
     import json
-    with open( "/shared/db.json", "r" ) as f:db = json.load( f )
+    with open( "/home/worker/db.json", "r" ) as f:db = json.load( f )
     clients = []
     for k,v in db.items():
         clients.append( {

@@ -1,4 +1,4 @@
-from Mmoduls.init_client_seseion import context_client
+from scripts.init_client_seseion import context_client
 from pathlib import Path
 import aiofiles
 import json
